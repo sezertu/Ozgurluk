@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Özgürlük</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400;600;700;900&display=swap');
+
+:root {
+  --bg: #080b14;
+  --surface: #0f1525;
+  --surface2: #172035;
+  --accent: #4f9eff;
+  --accent2: #7b5ea7;
+  --gold: #f5c842;
+  --danger: #ff4f6a;
+  --success: #3ddba0;
+  --text: #e8eaf6;
+  --muted: #5a6380;
+  --border: #1e2a45;
+  --r: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* BG STARS */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: twinkle var(--d, 3s) var(--delay, 0s) infinite;
+}
+@keyframes twinkle {
+  0%,100%{opacity:0} 50%{opacity:var(--op,0.6)}
+}
+
+/* PAGES */
+.page { display: none; flex-direction: column; min-height: 100dvh; position: relative; z-index: 1; }
+.page.active { display: flex; }
+
+/* ====== ONBOARDING ====== */
+#page-onboarding {
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 30%, #1a2a5e 0%, transparent 70%);
+}
+
+.logo-wrap {
+  width: 90px; height: 90px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.8rem;
+  margin-bottom: 28px;
+  box-shadow: 0 0 40px #4f9eff44;
+  animation: pulse-logo 2s ease-in-out infinite;
+}
+@keyframes pulse-logo {
+  0%,100%{box-shadow:0 0 40px #4f9eff44} 50%{box-shadow:0 0 70px #4f9eff88}
+}
+
+.ob-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 3rem;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #fff, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.ob-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.ob-name-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+  align-self: flex-start;
+  width: 100%;
+  text-align: left;
+}
+
+.ob-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 18px;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  margin-bottom: 20px;
+  transition: border-color 0.2s;
+}
+.ob-input:focus { border-color: var(--accent); }
+.ob-input::placeholder { color: var(--muted); }
+
+.btn-primary {
+  width: 100%;
+  padding: 17px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none;
+  border-radius: var(--r);
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+  letter-spacing: 0.5px;
+}
+.btn-primary:active { transform: scale(0.97); opacity: 0.9; }
+
+/* ====== MAIN ====== */
+#page-main { padding-bottom: 90px; }
+
+.main-header {
+  padding: 52px 24px 20px;
+  background: linear-gradient(180deg, #0d1428 0%, transparent 100%);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.greeting {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.greeting strong {
+  color: var(--text);
+  font-size: 1.1rem;
+  display: block;
+  font-weight: 700;
+}
+
+.header-badge {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* STREAK CARD */
+.streak-card {
+  margin: 0 20px 20px;
+  background: linear-gradient(135deg, #0d1e3d, #1a1040);
+  border: 1px solid #2a3a6a;
+  border-radius: 24px;
+  padding: 28px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.streak-card::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at center, #4f9eff11 0%, transparent 60%);
+  animation: rotate-glow 8s linear infinite;
+}
+@keyframes rotate-glow {
+  from{transform:rotate(0deg)} to{transform:rotate(360deg)}
+}
+
+.streak-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.streak-number {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 6rem;
+  line-height: 1;
+  background: linear-gradient(135deg, #fff 0%, var(--accent) 60%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 20px #4f9eff55);
+  animation: count-pulse 1s ease-out;
+}
+@keyframes count-pulse {
+  0%{transform:scale(0.8);opacity:0} 60%{transform:scale(1.05)} 100%{transform:scale(1);opacity:1}
+}
+
+.streak-unit {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.streak-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: #ffffff08;
+  border-radius: 100px;
+  padding: 6px 16px;
+  display: inline-block;
+}
+
+/* RESET BTN */
+.reset-area {
+  margin: 0 20px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-reset {
+  padding: 14px;
+  background: #1a0d1a;
+  border: 1.5px solid #3a1a2a;
+  border-radius: var(--r);
+  color: var(--danger);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-reset:active { background: #2a0d1a; transform: scale(0.97); }
+
+.btn-checkin {
+  padding: 14px;
+  background: #0d1a14;
+  border: 1.5px solid #1a3a2a;
+  border-radius: var(--r);
+  color: var(--success);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-checkin:active { background: #0d2a1a; transform: scale(0.97); }
+.btn-checkin:disabled { opacity: 0.4; cursor: default; }
+
+/* SECTIONS */
+.section {
+  margin: 0 20px 20px;
+}
+
+.section-title {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+/* MOTIVATION CARD */
+.motivation-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  position: relative;
+}
+
+.motivation-text {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.motivation-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.motivation-src {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.refresh-btn {
+  width: 32px; height: 32px;
+  background: var(--surface2);
+  border: none;
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.3s;
+}
+.refresh-btn:active { transform: rotate(180deg); }
+
+/* BADGES */
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.badge-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 8px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.badge-item.earned {
+  background: linear-gradient(135deg, #1a2a0d, #0d1a0d);
+  border-color: #2a5a1a;
+}
+
+.badge-item.earned .badge-icon { filter: none; }
+.badge-item.earned .badge-name { color: var(--success); }
+
+.badge-icon {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+  display: block;
+  filter: grayscale(1) opacity(0.3);
+}
+
+.badge-name {
+  font-size: 0.65rem;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* LIVE CLOCK */
+.live-clock-card {
+  margin: 0 20px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.clock-left { display: flex; flex-direction: column; gap: 2px; }
+.clock-time {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2.2rem;
+  color: var(--accent);
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.clock-date { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+.clock-right { text-align: right; }
+.hours-held { font-family: 'Bebas Neue', cursive; font-size: 1.6rem; color: var(--success); line-height: 1; }
+.hours-label { font-size: 0.65rem; color: var(--muted); margin-top: 2px; }
+
+/* PROGRESS BAR */
+.progress-card {
+  margin: 0 20px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 20px;
+}
+.progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.progress-title { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+.progress-pct { font-family: 'Bebas Neue', cursive; font-size: 1.1rem; color: var(--accent); }
+.progress-track { width: 100%; height: 8px; background: var(--surface2); border-radius: 100px; overflow: hidden; margin-bottom: 8px; }
+.progress-fill {
+  height: 100%; border-radius: 100px;
+  background: linear-gradient(90deg, var(--accent2), var(--accent));
+  transition: width 1s ease; position: relative;
+}
+.progress-fill::after {
+  content: ''; position: absolute; right: 0; top: 0;
+  width: 10px; height: 100%; background: white; opacity: 0.4;
+  border-radius: 100px; animation: shimmer 1.5s ease-in-out infinite;
+}
+@keyframes shimmer { 0%,100%{opacity:0.2} 50%{opacity:0.6} }
+.progress-meta { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); }
+.milestone-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #1a2a10; border: 1px solid #2a5a1a; border-radius: 100px;
+  padding: 5px 12px; font-size: 0.72rem; color: var(--success); font-weight: 600; margin-top: 10px;
+}
+
+/* TIMELINE */
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.timeline-item { display: flex; gap: 14px; align-items: flex-start; position: relative; padding-bottom: 16px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.tl-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.tl-dot {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; border: 2px solid var(--border);
+  background: var(--surface2); flex-shrink: 0; transition: all 0.3s;
+}
+.tl-dot.done { background: linear-gradient(135deg,#1a3a0d,#0d2a0d); border-color: var(--success); box-shadow: 0 0 10px #3ddba033; }
+.tl-dot.current { background: linear-gradient(135deg,#0d1e3d,#1a1040); border-color: var(--accent); box-shadow: 0 0 10px #4f9eff55; animation: pulse-dot 1.5s ease-in-out infinite; }
+@keyframes pulse-dot { 0%,100%{box-shadow:0 0 10px #4f9eff33} 50%{box-shadow:0 0 20px #4f9eff77} }
+.tl-line { width: 2px; flex: 1; min-height: 16px; background: var(--border); margin: 4px auto; }
+.tl-line.done { background: var(--success); opacity: 0.4; }
+.tl-content { flex: 1; padding-top: 4px; }
+.tl-title { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+.tl-title.done { color: var(--success); }
+.tl-title.current { color: var(--text); }
+.tl-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.4; opacity: 0.7; }
+.tl-desc.current { opacity: 1; color: var(--text); }
+.tl-time { font-size: 0.65rem; color: var(--muted); margin-top: 3px; font-weight: 600; }
+
+/* DAILY TASKS */
+.tasks-grid { display: flex; flex-direction: column; gap: 10px; }
+.task-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer; transition: all 0.2s; -webkit-user-select: none;
+}
+.task-card.done { background: #0d1a0d; border-color: #1a3a1a; opacity: 0.7; }
+.task-card:active { transform: scale(0.98); }
+.task-check {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 0.8rem; transition: all 0.2s;
+}
+.task-card.done .task-check { background: var(--success); border-color: var(--success); }
+.task-info { flex: 1; }
+.task-name { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.task-card.done .task-name { text-decoration: line-through; color: var(--muted); }
+.task-xp { font-size: 0.68rem; color: var(--accent); font-weight: 600; }
+
+
+/* STATS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px;
+}
+
+.stat-val {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2rem;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: #0a0d1aee;
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 10px 0 24px;
+  z-index: 20;
+}
+
+.nav-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.nav-btn .icon { font-size: 1.3rem; }
+.nav-btn.active { color: var(--accent); }
+
+/* ====== EMERGENCY PAGE ====== */
+#page-emergency {
+  padding: 52px 24px 110px;
+  background: radial-gradient(ellipse at 50% 20%, #2a0d1a 0%, var(--bg) 70%);
+  align-items: center;
+  overflow-y: auto;
+}
+
+.emergency-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.emergency-icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 16px;
+  animation: shake 0.5s ease-in-out;
+}
+@keyframes shake {
+  0%,100%{transform:rotate(0)} 25%{transform:rotate(-5deg)} 75%{transform:rotate(5deg)}
+}
+
+.emergency-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2.4rem;
+  letter-spacing: 1px;
+  color: var(--danger);
+  margin-bottom: 8px;
+}
+
+.emergency-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.breathing-box {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.breath-circle {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #4f9eff33, #4f9eff11);
+  border: 2px solid var(--accent);
+  margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  animation: breathe-idle 4s ease-in-out infinite;
+}
+@keyframes breathe-idle {
+  0%,100%{transform:scale(1)} 50%{transform:scale(1.12)}
+}
+.breath-circle.breathing {
+  animation: breathe-active 4s ease-in-out infinite;
+}
+@keyframes breathe-active {
+  0%{transform:scale(1);background:radial-gradient(circle, #4f9eff22, transparent)}
+  50%{transform:scale(1.3);background:radial-gradient(circle, #4f9eff55, #4f9eff11)}
+  100%{transform:scale(1);background:radial-gradient(circle, #4f9eff22, transparent)}
+}
+
+.breath-instruction {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.breath-counter {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.8rem;
+  color: var(--accent);
+}
+
+.btn-breathe {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #0d2040, #1a0d30);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--r);
+  color: var(--accent);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-top: 8px;
+}
+.btn-breathe:active { transform: scale(0.97); }
+
+.emergency-tips {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tip-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tip-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+
+.tip-text {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.tip-text strong { color: var(--text); display: block; font-size: 0.88rem; margin-bottom: 2px; }
+
+/* ====== AI CHAT PAGE ====== */
+#page-ai {
+  padding-bottom: 90px;
+}
+
+.chat-header {
+  padding: 52px 24px 16px;
+  background: linear-gradient(180deg, #0d1428 0%, transparent 100%);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.chat-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chat-title span { font-size: 1.4rem; }
+
+.chat-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  animation: msg-in 0.25s ease-out;
+}
+@keyframes msg-in {
+  from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none}
+}
+
+.msg.ai {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 6px;
+  align-self: flex-start;
+  color: var(--text);
+}
+
+.msg.user {
+  background: linear-gradient(135deg, #1a2a4a, #0d1a3a);
+  border: 1px solid #2a3a6a;
+  border-bottom-right-radius: 6px;
+  align-self: flex-end;
+  color: var(--text);
+}
+
+.msg.typing {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.typing-dots span {
+  display: inline-block;
+  width: 6px; height: 6px;
+  background: var(--muted);
+  border-radius: 50%;
+  margin: 0 2px;
+  animation: dot-bounce 1.2s ease-in-out infinite;
+}
+.typing-dots span:nth-child(2){animation-delay:0.2s}
+.typing-dots span:nth-child(3){animation-delay:0.4s}
+@keyframes dot-bounce {
+  0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-6px)}
+}
+
+.chat-input-area {
+  position: fixed;
+  bottom: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  padding: 10px 16px;
+  background: #080b14ee;
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  z-index: 15;
+}
+
+.chat-input {
+  flex: 1;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  padding: 12px 18px;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.chat-input:focus { border-color: var(--accent); }
+.chat-input::placeholder { color: var(--muted); }
+
+.send-btn {
+  width: 46px; height: 46px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.1s;
+}
+.send-btn:active { transform: scale(0.93); }
+.send-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: #00000088;
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px 24px 0 0;
+  padding: 24px 24px 40px;
+  width: 100%;
+  max-width: 480px;
+  animation: slide-up 0.25s ease-out;
+}
+@keyframes slide-up {
+  from{transform:translateY(100%)} to{transform:none}
+}
+
+.modal-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  color: var(--danger);
+}
+
+.modal-text {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.modal-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-confirm {
+  padding: 14px;
+  background: var(--danger);
+  border: none;
+  border-radius: var(--r);
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  padding: 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-80px);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 10px 22px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  z-index: 200;
+  transition: transform 0.3s ease;
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* CONFETTI */
+.confetti-piece {
+  position: fixed;
+  width: 8px; height: 8px;
+  top: -10px;
+  border-radius: 2px;
+  animation: confetti-fall 1.5s ease-in forwards;
+  z-index: 300;
+  pointer-events: none;
+}
+@keyframes confetti-fall {
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(100vh) rotate(720deg);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<!-- BG STARS -->
+<div class="stars" id="stars"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- RESET MODAL -->
+<div class="modal-overlay" id="resetModal">
+  <div class="modal">
+    <div class="modal-title">⚠️ Sıfırla mı?</div>
+    <div class="modal-text">Serüvenin bittiğini anlıyoruz. Yeni bir başlangıç her zaman mümkün. Serini sıfırlamak istediğine emin misin?</div>
+    <div class="modal-btns">
+      <button class="btn-confirm" onclick="confirmReset()">Evet, sıfırla</button>
+      <button class="btn-cancel" onclick="closeModal()">İptal</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== ONBOARDING ====== -->
+<div class="page active" id="page-onboarding">
+  <div class="logo-wrap">🔥</div>
+  <div class="ob-title">ÖZGÜRLÜK</div>
+  <div class="ob-sub">Zihnini ve bedenini geri kazan.<br>Her gün bir adım, her adım bir zafer.</div>
+  <div class="ob-name-label">Adın ne?</div>
+  <input type="text" class="ob-input" id="nameInput" placeholder="İsmini gir..." maxlength="20">
+  <button class="btn-primary" onclick="startApp()">🚀 Yolculuğu Başlat</button>
+</div>
+
+<!-- ====== MAIN PAGE ====== -->
+<div class="page" id="page-main">
+  <div class="main-header">
+    <div class="header-row">
+      <div class="greeting">
+        <span>Merhaba,</span>
+        <strong id="greetName">Savaşçı</strong>
+      </div>
+      <div class="header-badge" id="levelBadge">⚡ Başlangıç</div>
+    </div>
+  </div>
+
+  <!-- STREAK CARD -->
+  <div class="streak-card">
+    <div class="streak-label">🔥 Günlük Seri</div>
+    <div class="streak-number" id="streakNum">0</div>
+    <div class="streak-unit">GÜN</div>
+    <div class="streak-sub" id="streakSub">Bugün başladın — bu cesaret!</div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="reset-area">
+    <button class="btn-reset" onclick="openModal()">💔 Düştüm</button>
+    <button class="btn-checkin" id="checkinBtn" onclick="doCheckin()">✅ Bugün güçlüyüm</button>
+  </div>
+
+  <!-- HELD COUNTER -->
+  <div class="live-clock-card">
+    <div class="clock-left">
+      <div style="font-size:0.72rem;color:var(--muted);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">⏱ Süredir Dayandın</div>
+      <div class="clock-time" id="hoursHeld">—</div>
+    </div>
+    <div style="font-size:2rem">💪</div>
+  </div>
+
+  <!-- PROGRESS TO NEXT MILESTONE -->
+  <div class="progress-card">
+    <div class="progress-header">
+      <div class="progress-title" id="progressTitle">Sonraki Rozete İlerleme</div>
+      <div class="progress-pct" id="progressPct">0%</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="progress-meta">
+      <span id="progressFrom">Başlangıç</span>
+      <span id="progressTo">7 Gün</span>
+    </div>
+    <div class="milestone-pill" id="milestonePill">🎯 7 günde 1 Hafta rozeti!</div>
+  </div>
+
+  <!-- MOTIVATION -->
+  <div class="section">
+    <div class="section-title">💡 Günün Sözü</div>
+    <div class="motivation-card">
+      <div class="motivation-text" id="motivText">Yükleniyor...</div>
+      <div class="motivation-footer">
+        <div class="motivation-src" id="motivSrc">— </div>
+        <button class="refresh-btn" onclick="nextQuote()">🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BADGES -->
+  <div class="section">
+    <div class="section-title">🏆 Rozetler</div>
+    <div class="badges-grid" id="badgesGrid"></div>
+  </div>
+
+  <!-- BODY RECOVERY TIMELINE -->
+  <div class="section">
+    <div class="section-title">🧬 Vücut İyileşme Takvimi</div>
+    <div class="timeline" id="recoveryTimeline"></div>
+  </div>
+
+  <!-- DAILY TASKS -->
+  <div class="section">
+    <div class="section-title">✅ Günlük Görevler</div>
+    <div class="tasks-grid" id="dailyTasks"></div>
+  </div>
+
+  <!-- STATS -->
+  <div class="section">
+    <div class="section-title">📊 İstatistikler</div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val" id="statBest">0</div>
+        <div class="stat-label">En uzun seri (gün)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statTotal">0</div>
+        <div class="stat-label">Toplam temiz gün</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statAttempts">0</div>
+        <div class="stat-label">Deneme sayısı</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statCheckins">0</div>
+        <div class="stat-label">Check-in yapıldı</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="gotoPage('main',this)">
+      <span class="icon">🏠</span>Ana Sayfa
+    </button>
+    <button class="nav-btn" onclick="gotoPage('emergency',this)">
+      <span class="icon">🆘</span>Acil Durum
+    </button>
+    <button class="nav-btn" onclick="gotoPage('ai',this)">
+      <span class="icon">🤖</span>AI Destek
+    </button>
+  </nav>
+</div>
+
+<!-- ====== EMERGENCY PAGE ====== -->
+<div class="page" id="page-emergency">
+  <div class="emergency-header">
+    <span class="emergency-icon">🛡️</span>
+    <div class="emergency-title">DAYAN!</div>
+    <div class="emergency-sub">Bu his geçici. Beynin seni test ediyor.<br>Birkaç dakika geçirtelim.</div>
+  </div>
+
+  <div class="breathing-box">
+    <div class="section-title" style="margin-bottom:16px">🫁 Nefes Egzersizi</div>
+    <div class="breath-circle" id="breathCircle">😮‍💨</div>
+    <div class="breath-instruction" id="breathInstruction">Başlamak için butona bas</div>
+    <div class="breath-counter" id="breathCounter"></div>
+    <button class="btn-breathe" id="breathBtn" onclick="toggleBreath()">▶️ Başlat</button>
+  </div>
+
+  <div class="emergency-tips">
+    <div class="tip-card">
+      <div class="tip-icon">🚿</div>
+      <div class="tip-text">
+        <strong>Soğuk Duş Al</strong>
+        Vücudunu soğuk suya maruz bırakmak, dürtüyü anında bastırır.
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🏃</div>
+      <div class="tip-text">
+        <strong>Hareket Et</strong>
+        10 şınav, 20 squat. Beynini yeniden programla, dopaminini sağlıklı üret.
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📱</div>
+      <div class="tip-text">
+        <strong>Ortamı Değiştir</strong>
+        Bulunduğun yeri terk et. Başka bir odaya geç, dışarı çık.
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⏱️</div>
+      <div class="tip-text">
+        <strong>10 Dakika Kural</strong>
+        Sadece 10 dakika bekle. Dürtüler genellikle 10 dakika içinde azalır.
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="gotoPage('main',this)">
+      <span class="icon">🏠</span>Ana Sayfa
+    </button>
+    <button class="nav-btn active" onclick="gotoPage('emergency',this)">
+      <span class="icon">🆘</span>Acil Durum
+    </button>
+    <button class="nav-btn" onclick="gotoPage('ai',this)">
+      <span class="icon">🤖</span>AI Destek
+    </button>
+  </nav>
+</div>
+
+<!-- ====== AI CHAT PAGE ====== -->
+<div class="page" id="page-ai">
+  <div class="chat-header">
+    <div class="chat-title"><span>🤖</span>AI Destek</div>
+    <div class="chat-sub">Yargılamadan dinleyen, güçlendiren asistanın</div>
+  </div>
+
+  <div class="chat-messages" id="chatMessages"></div>
+
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Ne hissediyorsun?" onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="send-btn" id="sendBtn" onclick="sendChat()">➤</button>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="gotoPage('main',this)">
+      <span class="icon">🏠</span>Ana Sayfa
+    </button>
+    <button class="nav-btn" onclick="gotoPage('emergency',this)">
+      <span class="icon">🆘</span>Acil Durum
+    </button>
+    <button class="nav-btn active" onclick="gotoPage('ai',this)">
+      <span class="icon">🤖</span>AI Destek
+    </button>
+  </nav>
+</div>
+
+<script>
+// ===== STARS =====
+const starsEl = document.getElementById('stars');
+for(let i=0;i<60;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:${Math.random()*4}s;--op:${0.3+Math.random()*0.7}`;
+  starsEl.appendChild(s);
+}
+
+// ===== DATA =====
+const BADGES = [
+  {id:'day1', icon:'🌱', name:'İlk Gün', days:1},
+  {id:'day3', icon:'💧', name:'3 Gün', days:3},
+  {id:'day7', icon:'⚡', name:'1 Hafta', days:7},
+  {id:'day14', icon:'🔥', name:'2 Hafta', days:14},
+  {id:'day30', icon:'🏆', name:'1 Ay', days:30},
+  {id:'day60', icon:'💎', name:'2 Ay', days:60},
+  {id:'day90', icon:'👑', name:'90 Gün', days:90},
+  {id:'day180', icon:'🌟', name:'6 Ay', days:180},
+];
+
+const QUOTES = [
+  {text:"Disiplin, özgürlüğün en saf biçimidir.", src:"Jocko Willink"},
+  {text:"Her sabah uyandığında bir seçim yapıyorsun. O seçim sensin.", src:"—"},
+  {text:"Acı geçici, gurur kalıcıdır.", src:"—"},
+  {text:"Beynin değişebilir. Nöroplastisite senin silahın.", src:"Bilim"},
+  {text:"Zayıflık bir seçim değil, teslim olmak bir seçim.", src:"—"},
+  {text:"Her dürtüye dayanmak seni biraz daha güçlü yapar.", src:"—"},
+  {text:"Gerçek güç, kimse bakmıyorken de doğru olanı yapmaktır.", src:"—"},
+  {text:"Düşman içinde. Savaş içinde. Zafer de içinde.", src:"—"},
+  {text:"Bugün verdiğin savaş, yarınki özgürlüğündür.", src:"—"},
+  {text:"Bir dakika dayanmak, bir saatlik zafer demektir.", src:"—"},
+];
+
+const LEVELS = [
+  {min:0, name:"Başlangıç"},
+  {min:3, name:"Uyanış"},
+  {min:7, name:"Savaşçı"},
+  {min:14, name:"Kahraman"},
+  {min:30, name:"Efsane"},
+  {min:90, name:"Özgür Ruh"},
+];
+
+let state = JSON.parse(localStorage.getItem('ozgurluk_state') || '{}');
+if(!state.startDate) state.startDate = null;
+if(!state.streak === undefined) state.streak = 0;
+if(!state.bestStreak) state.bestStreak = 0;
+if(!state.totalDays) state.totalDays = 0;
+if(!state.attempts) state.attempts = 0;
+if(!state.checkins) state.checkins = 0;
+if(!state.lastCheckin) state.lastCheckin = null;
+if(!state.quoteIdx) state.quoteIdx = 0;
+if(!state.name) state.name = '';
+if(!state.chatHistory) state.chatHistory = [];
+
+function save() { localStorage.setItem('ozgurluk_state', JSON.stringify(state)); }
+
+// ===== ONBOARDING =====
+function startApp() {
+  const n = document.getElementById('nameInput').value.trim();
+  if(!n) { showToast('İsmini gir!'); return; }
+  state.name = n;
+  if(!state.startDate) {
+    state.startDate = new Date().toISOString();
+    state.attempts = 1;
+  }
+  save();
+  showPage('main');
+  renderAll();
+  initChat();
+}
+
+// ===== PAGES =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+}
+
+function gotoPage(id, btn) {
+  showPage(id);
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if(id==='ai') scrollChatDown();
+}
+
+// ===== STREAK CALC =====
+function calcStreak() {
+  if(!state.startDate) return 0;
+  const start = new Date(state.startDate);
+  const now = new Date();
+  const diff = Math.floor((now - start) / (1000*60*60*24));
+  return Math.max(0, diff);
+}
+
+// ===== RENDER =====
+function renderAll() {
+  const streak = calcStreak();
+  state.streak = streak;
+  if(streak > state.bestStreak) state.bestStreak = streak;
+  save();
+
+  document.getElementById('greetName').textContent = state.name || 'Savaşçı';
+  document.getElementById('streakNum').textContent = streak;
+
+  // Sub message
+  const subs = [
+    "Bugün başladın — bu cesaret!",
+    "İkinci gün! Devam et!",
+    "3 gün! Beynin iyileşmeye başladı.",
+    "Bir haftalık güç!",
+    "İki hafta! Artık alışkanlık değil, karakter.",
+    "Bir ay! Sen bir efsanesin.",
+  ];
+  const subIdx = streak===0?0:streak<3?1:streak<7?2:streak<14?3:streak<30?4:5;
+  document.getElementById('streakSub').textContent = subs[subIdx];
+
+  // Level
+  let level = LEVELS[0];
+  for(const l of LEVELS) { if(streak>=l.min) level=l; }
+  document.getElementById('levelBadge').textContent = '⚡ '+level.name;
+
+  // Quote
+  const q = QUOTES[state.quoteIdx % QUOTES.length];
+  document.getElementById('motivText').textContent = '"'+q.text+'"';
+  document.getElementById('motivSrc').textContent = '— '+q.src;
+
+  // Badges
+  const grid = document.getElementById('badgesGrid');
+  grid.innerHTML = '';
+  BADGES.forEach(b=>{
+    const earned = streak >= b.days || state.bestStreak >= b.days;
+    const div = document.createElement('div');
+    div.className = 'badge-item'+(earned?' earned':'');
+    div.innerHTML = `<span class="badge-icon">${b.icon}</span><div class="badge-name">${b.name}</div>`;
+    grid.appendChild(div);
+  });
+
+  // Stats
+  document.getElementById('statBest').textContent = state.bestStreak;
+  document.getElementById('statTotal').textContent = state.totalDays;
+  document.getElementById('statAttempts').textContent = state.attempts;
+  document.getElementById('statCheckins').textContent = state.checkins;
+
+  // Checkin btn
+  const today = new Date().toDateString();
+  const checkinBtn = document.getElementById('checkinBtn');
+  checkinBtn.disabled = state.lastCheckin === today;
+  checkinBtn.textContent = state.lastCheckin===today ? '✅ Bugün yapıldı' : '✅ Bugün güçlüyüm';
+
+  // Progress bar
+  updateProgress(streak);
+
+  // Recovery timeline
+  const hoursElapsed = state.startDate ? (Date.now() - new Date(state.startDate)) / (1000*60*60) : 0;
+  renderTimeline(hoursElapsed);
+
+  // Daily tasks
+  renderDailyTasks();
+}
+
+function nextQuote() {
+  state.quoteIdx = (state.quoteIdx+1) % QUOTES.length;
+  save();
+  const q = QUOTES[state.quoteIdx];
+  document.getElementById('motivText').textContent = '"'+q.text+'"';
+  document.getElementById('motivSrc').textContent = '— '+q.src;
+}
+
+// ===== CHECK-IN =====
+function doCheckin() {
+  const today = new Date().toDateString();
+  if(state.lastCheckin===today) return;
+  state.lastCheckin = today;
+  state.checkins++;
+  state.totalDays++;
+  save();
+  renderAll();
+  showToast('💪 Check-in tamam! Gurur duyuyorum.');
+  spawnConfetti();
+}
+
+// ===== RESET =====
+function openModal() { document.getElementById('resetModal').classList.add('open'); }
+function closeModal() { document.getElementById('resetModal').classList.remove('open'); }
+function confirmReset() {
+  state.startDate = new Date().toISOString();
+  state.attempts++;
+  state.lastCheckin = null;
+  closeModal();
+  save();
+  renderAll();
+  showToast('Yeni başlangıç. Her seferinde daha güçlüsün. 💪');
+}
+
+// ===== BREATHING =====
+let breathInterval = null;
+let breathPhase = 0;
+let breathCount = 0;
+const PHASES = [
+  {text:'Nefes al...', dur:4},
+  {text:'Tut...', dur:4},
+  {text:'Nefes ver...', dur:4},
+  {text:'Bekle...', dur:2},
+];
+const EMOJIS = ['😮‍💨','😶‍🌫️','😌','😐'];
+
+function toggleBreath() {
+  if(breathInterval) {
+    clearInterval(breathInterval);
+    breathInterval = null;
+    document.getElementById('breathBtn').textContent = '▶️ Başlat';
+    document.getElementById('breathInstruction').textContent = 'Başlamak için butona bas';
+    document.getElementById('breathCounter').textContent = '';
+    document.getElementById('breathCircle').classList.remove('breathing');
+    document.getElementById('breathCircle').textContent = '😮‍💨';
+    breathPhase=0; breathCount=0;
+    return;
+  }
+  document.getElementById('breathBtn').textContent = '⏹️ Durdur';
+  document.getElementById('breathCircle').classList.add('breathing');
+  startPhase();
+}
+
+function startPhase() {
+  const p = PHASES[breathPhase];
+  document.getElementById('breathInstruction').textContent = p.text;
+  document.getElementById('breathCircle').textContent = EMOJIS[breathPhase];
+  let sec = p.dur;
+  document.getElementById('breathCounter').textContent = sec;
+  breathInterval = setInterval(()=>{
+    sec--;
+    document.getElementById('breathCounter').textContent = sec;
+    if(sec<=0) {
+      clearInterval(breathInterval);
+      breathInterval = null;
+      breathPhase = (breathPhase+1)%4;
+      if(breathPhase===0) breathCount++;
+      startPhase();
+    }
+  },1000);
+}
+
+// ===== CONFETTI =====
+function spawnConfetti() {
+  const colors = ['#4f9eff','#f5c842','#3ddba0','#ff4f6a','#c8f03d'];
+  for(let i=0;i<30;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*0.5}s;animation-duration:${1+Math.random()}s`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ===== AI CHAT =====
+let chatHistory = [];
+
+function initChat() {
+  chatHistory = [];
+  const streak = calcStreak();
+  const welcomeMsg = `Merhaba ${state.name}! 👋 Ben senin kişisel destek asistanınım. Şu an ${streak} günlük bir serideyorsun. Ne hissediyorsun, ne düşünüyorsun? Yargılamadan dinliyorum.`;
+  addMsg('ai', welcomeMsg);
+}
+
+function addMsg(role, text) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg '+role;
+  div.textContent = text;
+  msgs.appendChild(div);
+  scrollChatDown();
+  return div;
+}
+
+function addTyping() {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ai typing';
+  div.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+  msgs.appendChild(div);
+  scrollChatDown();
+  return div;
+}
+
+function scrollChatDown() {
+  const msgs = document.getElementById('chatMessages');
+  setTimeout(()=>msgs.scrollTop=msgs.scrollHeight,100);
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const btn = document.getElementById('sendBtn');
+  const text = input.value.trim();
+  if(!text) return;
+
+  input.value = '';
+  btn.disabled = true;
+  addMsg('user', text);
+
+  chatHistory.push({role:'user', content:text});
+
+  const typing = addTyping();
+
+  try {
+    const streak = calcStreak();
+    const systemPrompt = `Sen "Özgürlük" uygulamasının AI destek asistanısın. Kullanıcının adı ${state.name||'arkadaş'}. Şu an ${streak} günlük temiz bir serisi var. En iyi serisi ${state.bestStreak} gün.
+
+Rolün: NoFap/NoPorn yolculuğunda motivasyon, destek ve rehberlik sağlamak. Yargılamadan, empatik, güçlendirici bir dil kullan. Türkçe konuş. Kısa ve öz yanıtlar ver (max 3-4 cümle). Bilimsel gerçekler paylaş (nöroplastisite, dopamin sistemi vb.). Gerektiğinde pratik egzersizler öner. Asla küçümseme, asla abartılı olmayan gerçekçi bir motivasyon sun. Samimi ve dürüst ol.`;
+
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: chatHistory.slice(-10)
+      })
+    });
+
+    const data = await response.json();
+    typing.remove();
+
+    const reply = data.content?.[0]?.text || 'Bir sorun oluştu, tekrar dene.';
+    chatHistory.push({role:'assistant', content:reply});
+    addMsg('ai', reply);
+
+  } catch(e) {
+    typing.remove();
+    addMsg('ai', 'Bağlantı sorunu. Lütfen tekrar dene.');
+  }
+
+  btn.disabled = false;
+  input.focus();
+}
+
+// ===== HELD COUNTER =====
+function updateClock() {
+  if(!state.startDate) return;
+  const diff = Date.now() - new Date(state.startDate);
+  const totalMins  = Math.floor(diff / (1000*60));
+  const totalHours = Math.floor(diff / (1000*60*60));
+  const days  = Math.floor(totalHours / 24);
+  const hours = totalHours % 24;
+  const mins  = totalMins % 60;
+
+  let text = '';
+  if(days > 0)        text = days+' gün '+hours+' saat '+mins+' dakika';
+  else if(hours > 0)  text = hours+' saat '+mins+' dakika';
+  else                text = mins+' dakika';
+
+  const el = document.getElementById('hoursHeld');
+  if(el) el.textContent = text;
+}
+
+// ===== PROGRESS BAR =====
+const MILESTONES = [1,3,7,14,30,60,90,180,365];
+
+function updateProgress(streak) {
+  let prev = 0, next = MILESTONES[0];
+  for(let i=0;i<MILESTONES.length;i++){
+    if(streak >= MILESTONES[i]){ prev = MILESTONES[i]; next = MILESTONES[i+1]||MILESTONES[i]+1; }
+  }
+  const pct = prev===next ? 100 : Math.min(100, Math.round(((streak-prev)/(next-prev))*100));
+  const fillEl = document.getElementById('progressFill');
+  const pctEl = document.getElementById('progressPct');
+  const fromEl = document.getElementById('progressFrom');
+  const toEl = document.getElementById('progressTo');
+  const pillEl = document.getElementById('milestonePill');
+  const titleEl = document.getElementById('progressTitle');
+  if(fillEl) fillEl.style.width = pct+'%';
+  if(pctEl) pctEl.textContent = pct+'%';
+  if(fromEl) fromEl.textContent = prev+' Gün';
+  if(toEl) toEl.textContent = next+' Gün';
+  const left = next - streak;
+  if(pillEl) pillEl.textContent = left<=0 ? '🏆 Tüm hedefler tamamlandı!' : '🎯 '+next+'. gün rozetine '+left+' gün kaldı';
+  if(titleEl) titleEl.textContent = 'Sonraki Rozete İlerleme';
+}
+
+// ===== RECOVERY TIMELINE =====
+const RECOVERY_STAGES = [
+  { hours: 0,   icon: '🌱', title: 'Yolculuk Başladı',       desc: 'Karar verdin. Bu en önemli adım.' },
+  { hours: 24,  icon: '⚡', title: 'Testosteron Artışı',      desc: 'Vücudun testosteron üretimini artırıyor.' },
+  { hours: 72,  icon: '🧠', title: 'Dopamin Reseptörleri',    desc: 'Beyin ödül sistemi sıfırlanmaya başladı.' },
+  { hours: 168, icon: '💪', title: '1 Hafta — Güç Artışı',    desc: 'Enerji, konsantrasyon ve motivasyon yükseliyor.' },
+  { hours: 336, icon: '😌', title: '2 Hafta — Zihin Netliği', desc: 'Anksiyete azalıyor, sosyal özgüven artıyor.' },
+  { hours: 720, icon: '🔥', title: '1 Ay — Yeni Sen',         desc: 'Beyin nöroplastisitesi değişmeye başladı.' },
+  { hours: 2160,icon: '👑', title: '3 Ay — Özgür Ruh',        desc: 'Dopamin sistemi büyük ölçüde yeniden yapılandı.' },
+];
+
+function renderTimeline(hoursElapsed) {
+  const el = document.getElementById('recoveryTimeline');
+  if(!el) return;
+  el.innerHTML = '';
+  let currentSet = false;
+  RECOVERY_STAGES.forEach((stage, i) => {
+    const isDone = hoursElapsed > stage.hours && (i+1 >= RECOVERY_STAGES.length || hoursElapsed < RECOVERY_STAGES[i+1].hours ? false : true);
+    const isActuallyDone = i+1 < RECOVERY_STAGES.length ? hoursElapsed >= RECOVERY_STAGES[i+1].hours : hoursElapsed >= stage.hours;
+    const isCurrent = !isActuallyDone && hoursElapsed >= stage.hours && !currentSet;
+    if(isCurrent) currentSet = true;
+
+    const item = document.createElement('div');
+    item.className = 'timeline-item';
+    const dotClass = isActuallyDone ? 'done' : isCurrent ? 'current' : '';
+    const titleClass = isActuallyDone ? 'done' : isCurrent ? 'current' : '';
+    const descClass = isCurrent ? 'current' : '';
+    const lineClass = isActuallyDone ? 'done' : '';
+    const isLast = i === RECOVERY_STAGES.length - 1;
+
+    item.innerHTML =
+      '<div class="tl-left">' +
+        '<div class="tl-dot ' + dotClass + '">' + (isActuallyDone ? '✓' : stage.icon) + '</div>' +
+        (!isLast ? '<div class="tl-line ' + lineClass + '"></div>' : '') +
+      '</div>' +
+      '<div class="tl-content">' +
+        '<div class="tl-title ' + titleClass + '">' + stage.title + '</div>' +
+        '<div class="tl-desc ' + descClass + '">' + stage.desc + '</div>' +
+        '<div class="tl-time">' + (stage.hours === 0 ? 'Başlangıç' : stage.hours < 24 ? stage.hours+'s' : Math.floor(stage.hours/24)+(stage.hours%24>0?'g '+stage.hours%24+'s':'g')) + '</div>' +
+      '</div>';
+    el.appendChild(item);
+  });
+}
+
+// ===== DAILY TASKS =====
+const DAILY_TASK_DEFS = [
+  { id:'cold_shower', icon:'🚿', name:'Soğuk Duş', xp:'+20 XP' },
+  { id:'exercise',    icon:'🏋️', name:'Egzersiz (15dk+)', xp:'+30 XP' },
+  { id:'no_phone',    icon:'📵', name:'Sabah 1 saat telefonsuz', xp:'+15 XP' },
+  { id:'meditation',  icon:'🧘', name:'Meditasyon / Nefes', xp:'+20 XP' },
+  { id:'journal',     icon:'📓', name:'Duygu günlüğü yaz', xp:'+10 XP' },
+];
+
+function renderDailyTasks() {
+  const el = document.getElementById('dailyTasks');
+  if(!el) return;
+  el.innerHTML = '';
+  const today = new Date().toDateString();
+  if(!state.dailyTasks || state.dailyTaskDate !== today) {
+    state.dailyTasks = {};
+    state.dailyTaskDate = today;
+    save();
+  }
+  DAILY_TASK_DEFS.forEach(task => {
+    const done = !!state.dailyTasks[task.id];
+    const card = document.createElement('div');
+    card.className = 'task-card' + (done ? ' done' : '');
+    card.innerHTML =
+      '<div class="task-check">' + (done ? '✓' : '') + '</div>' +
+      '<div class="task-info">' +
+        '<div class="task-name">' + task.icon + ' ' + task.name + '</div>' +
+        '<div class="task-xp">' + task.xp + '</div>' +
+      '</div>';
+    card.onclick = () => toggleTask(task.id);
+    el.appendChild(card);
+  });
+}
+
+function toggleTask(id) {
+  const today = new Date().toDateString();
+  if(state.dailyTaskDate !== today) { state.dailyTasks = {}; state.dailyTaskDate = today; }
+  state.dailyTasks[id] = !state.dailyTasks[id];
+  save();
+  renderDailyTasks();
+  if(state.dailyTasks[id]) showToast('💪 Görev tamamlandı!');
+}
+
+// ===== INIT =====
+window.onload = () => {
+  // Start held counter (1 dakikada bir güncelle)
+  updateClock();
+  setInterval(updateClock, 60000);
+
+  if(state.name) {
+    showPage('main');
+    renderAll();
+    initChat();
+  }
+};
+</script>
+</body>
+</html>
